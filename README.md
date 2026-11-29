@@ -55,6 +55,10 @@ All configuration is via environment variables — see `.env.example` for the fu
 list. Essentials: `NAGADB_SECRET_KEY` (auto-generated if unset), `NAGADB_EDITION=community`,
 optional `BACKUP_OFFLOAD_CMD` for offsite backups.
 
+If `NAGADB_ADMIN_KEY` is unset, first boot generates a bootstrap key and saves it
+to `/data/nagadb-admin.key`; it is never printed to logs. Retrieve it securely,
+then set `NAGADB_ADMIN_KEY` and remove the file.
+
 Community installations check GitHub Releases for a newer stable version and show an update
 notice in the app. The check is cached and best-effort; it never installs or restarts anything.
 Set `NAGADB_UPDATE_CHECK=0` to disable it. To upgrade, review the linked release notes and

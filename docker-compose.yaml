@@ -1,11 +1,13 @@
 services:
   nagadb:
-    image: ghcr.io/rimorastudio/nagadb:1.13.2
+    image: ghcr.io/rimorastudio/nagadb:1.13.3
     ports:
       - "4100:4100"
     environment:
       # optional — auto-generated and persisted in the /data volume if unset
       NAGADB_SECRET_KEY: ${SERVICE_PASSWORD_NAGADB:-${NAGADB_SECRET_KEY:-}}
+      # optional — generated once into the /data volume if unset
+      NAGADB_ADMIN_KEY: ${NAGADB_ADMIN_KEY:-}
       NAGADB_EDITION: ${NAGADB_EDITION:-community}
       NAGADB_UPDATE_CHECK: ${NAGADB_UPDATE_CHECK:-1}
       NAGADB_ADMIN_EMAIL: ${NAGADB_ADMIN_EMAIL:-}
