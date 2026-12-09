@@ -64,6 +64,11 @@ notice in the app. The check is cached and best-effort; it never installs or res
 Set `NAGADB_UPDATE_CHECK=0` to disable it. To upgrade, review the linked release notes and
 update the Docker image using your deployment platform.
 
+The compose file pins `NAGADB_VERSION` to the release it was downloaded with, so
+`docker compose pull` will not move it. Set `NAGADB_VERSION=latest` (or the new tag)
+in `.env` and run `docker compose pull && docker compose up -d`. Platforms such as
+Coolify keep their own copy of the compose file — edit the image tag there and redeploy.
+
 ## Releases
 
 The root `package.json` version is the product version and must match the release tag without

@@ -1,6 +1,9 @@
 services:
   nagadb:
-    image: ghcr.io/rimorastudio/nagadb:1.15.0
+    # The release workflow pins this default to the release version. Override
+    # NAGADB_VERSION in .env (e.g. `latest` or a newer tag) to upgrade:
+    #   docker compose pull && docker compose up -d
+    image: ghcr.io/rimorastudio/nagadb:${NAGADB_VERSION:-latest}
     ports:
       - "4100:4100"
     environment:
